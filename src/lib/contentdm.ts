@@ -63,12 +63,16 @@ export async function resolveObjectId({ collection, id }: DocumentRef): Promise<
       const data = await (await fetchWithRetry(url)).json() as Record<string, unknown>
       const parent = Number(data[key])
       if (Number.isInteger(parent)) {
-        return parent > 0 ? String(parent) : id
+        return parent > 0
+          ? String(parent)
+          : id
       }
       failures.push(`no "${key}" in response (${url})`)
     }
     catch (error) {
-      failures.push(error instanceof Error ? error.message : String(error))
+      failures.push(error instanceof Error
+        ? error.message
+        : String(error))
     }
   }
 

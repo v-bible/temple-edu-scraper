@@ -35,7 +35,9 @@ type DocumentResult = {
 }
 
 function getErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error)
+  return error instanceof Error
+    ? error.message
+    : String(error)
 }
 
 type DocumentRef = {
@@ -104,12 +106,16 @@ async function resolveObjectId({ collection, id }: DocumentRef): Promise<string>
       const data = await (await fetchWithRetry(url)).json() as Record<string, unknown>
       const parent = Number(data[key])
       if (Number.isInteger(parent)) {
-        return parent > 0 ? String(parent) : id
+        return parent > 0
+          ? String(parent)
+          : id
       }
       failures.push(`no "${key}" in response (${url})`)
     }
     catch (error) {
-      failures.push(error instanceof Error ? error.message : String(error))
+      failures.push(error instanceof Error
+        ? error.message
+        : String(error))
     }
   }
 
@@ -139,7 +145,10 @@ export default async function (
         .split('\n')
         .map(line => line.trim())
         .filter(line => line.length > 0)
-      bookUrls = [...bookUrls, ...urlsFromFile]
+      bookUrls = [
+        ...bookUrls,
+        ...urlsFromFile,
+      ]
     }
     catch (error) {
       logger.error(
@@ -171,7 +180,9 @@ export default async function (
       let manifest = null
 
       const ref = parseDocumentUrl(documentUrl)
-      const objectId = ref.isManifest ? ref.id : await resolveObjectId(ref)
+      const objectId = ref.isManifest
+        ? ref.id
+        : await resolveObjectId(ref)
       const manifestUrl = `${BASE_URL}/iiif/info/${ref.collection}/${objectId}/manifest.json`
 
       manifest = await (await fetchWithRetry(manifestUrl)).json()
